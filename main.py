@@ -242,7 +242,7 @@ anthropic_third_regex = re.compile(r'sk-[A-Za-z0-9]{86}')
 ai21_and_mistral_regex = re.compile('[A-Za-z0-9]{32}')
 elevenlabs_regex = re.compile(r'([a-z0-9]{32})')
 elevenlabs_secondary_regex = re.compile(r'sk_[a-z0-9]{48}')
-makersuite_regex = re.compile(r'AIzaSy[A-Za-z0-9\-_]{33}')
+makersuite_regex = re.compile(r'AQ\.Ab8RN6[A-Za-z0-9_-]{44}')
 aws_regex = re.compile(r'^(AKIA[0-9A-Z]{16}):([A-Za-z0-9+/]{40})$')
 azure_regex = re.compile(r'^(.+):([a-z0-9]{32})$')
 openrouter_regex = re.compile(r'sk-or-v1-[a-z0-9]{64}')
@@ -270,7 +270,7 @@ async def validate_keys():
                 continue
             key_obj = APIKey(Provider.ANTHROPIC, key)
             tasks.append(execute_with_retries(validate_anthropic, key_obj, concurrent_connections, 5))
-        elif "AIzaSy" in key[:6]:
+        elif "AQ." in key[:3]:
             match = makersuite_regex.match(key)
             if not match:
                 continue
