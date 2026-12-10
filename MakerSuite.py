@@ -22,7 +22,7 @@ async def check_makersuite(key: APIKey, session):
 
 async def test_key_alive(key: APIKey, session):
     data = {"generationConfig": {"max_output_tokens": 0}}
-    async with session.post(f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent?key={key.api_key}", json=data) as response:
+    async with session.post(f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key={key.api_key}", json=data) as response:
         resp_json = await response.json()
         if response.status == 429:
             error_details = resp_json.get('error', {}).get('message', '')
